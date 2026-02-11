@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishi chatbox</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+</head>
+
+<body class="h-screen flex justify-center items-center font-sans bg-gray-100 dark:bg-[#0b141a]">
+  <div class="w-[98%] max-w-[1200px] h-[95vh] flex rounded-lg overflow-hidden shadow-2xl">
+
+    <!-- LEFT BAR -->
+    <div class="w-[25%] p-4 flex flex-col gap-4 items-center bg-gray-400 dark:bg-[#111b21] border-r border-gray-600 dark:border-[#222e35]">
+      <img src="img.jpg" alt="Profile" class="w-full h-48 object-cover mb-2 rounded-md">
+
+      <button id="onlinebtn" class="w-full py-4 rounded-md bg-green-600 text-white font-semibold hover:bg-green-700">
+        Online
+      </button>
+
+      <button id="offlinebtn" class="w-full py-4 rounded-md bg-red-600 text-white font-semibold hover:bg-red-700">
+        Offline
+      </button>
+
+      <button id="darkbtn" class="w-full py-4 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700">
+        Light Mode
+      </button>
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="flex-1 flex flex-col bg-white dark:bg-[#0b141a]">
+
+      <!-- HEADER -->
+      <div class="px-4 py-3 flex items-center gap-3 bg-gray-400 dark:bg-[#202c33] text-black dark:text-[#e9edef] border-b border-gray-600 dark:border-[#2a3942]">
+        <img src="img0.jpeg" alt="Profile" class="w-10 h-10 rounded-full object-cover">
+        <div>
+          <div class="text-base font-semibold">Rishi</div>
+          <div id="userstatus" class="text-xs text-red-400">offline</div>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="flex-1 p-4 overflow-y-auto flex flex-col gap-2 relative bg-white dark:bg-[#0b141a]">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')] opacity-10"></div>
+        <div class="absolute inset-0 bg-white/40 dark:bg-black/30 pointer-events-none"></div>
+        <div id="chatmessages" class="relative z-10 flex flex-col gap-2"></div>
+      </div>
+
+      <!-- INPUT -->
+      <form id="chatform" class="flex gap-2 p-3 bg-gray-400 dark:bg-[#202c33]">
+        <input 
+          id="msginput"
+          type="text" 
+          placeholder="Type a message" 
+          class="flex-1 px-3 py-2 rounded-lg outline-none text-sm bg-white dark:bg-[#2a3942] text-black dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+        />
+        <button type="submit" class="px-4 rounded-lg bg-green-600 text-white text-lg hover:bg-green-700">
+          ➤
+        </button>
+      </form>
+
+    </div>
+
+    <!-- RIGHT BAR -->
+    <div class="w-[25%] p-4 flex flex-col items-center bg-gray-400 dark:bg-[#111b21] border-l border-gray-600 dark:border-[#222e35] text-black dark:text-white">
+      <img src="img1.jpg" alt="Profile" class="w-full h-36 object-cover mb-4 rounded-md">
+
+      <div class="w-full rounded-md p-3 text-center bg-gray-200 dark:bg-[#202c33]">
+        <div class="text-sm text-gray-500 dark:text-gray-400">Messages</div>
+        <div id="msgcount" class="text-2xl font-bold text-green-500 dark:text-green-400">0</div>
+      </div>
+
+      <div class="w-full rounded-md p-3 text-center mt-4 bg-gray-200 dark:bg-[#202c33]">
+        <div class="text-sm text-gray-500 dark:text-gray-400">Status</div>
+        <div id="typingstatus" class="text-md font-semibold"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
